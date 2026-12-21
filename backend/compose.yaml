@@ -15,7 +15,7 @@ services:
       retries: 5
 
   postgres-test:
-    image: postgres:17.12-alpine
+    image: postgres:19.0-alpine
     environment:
       POSTGRES_USER: test
       POSTGRES_PASSWORD: test
