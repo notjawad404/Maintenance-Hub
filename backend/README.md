@@ -38,10 +38,12 @@ Change `prisma/schema.prisma`, then run `pnpm db:migrate --name <change>` to cre
 
 ## Checks
 
-The e2e tests need `pnpm services:up` first.
+GitHub Actions runs these on every push that changes the backend. The e2e tests need `pnpm services:up` first.
 
 ```sh
+pnpm format:check
 pnpm lint
+pnpm typecheck
 pnpm test
 pnpm test:e2e
 pnpm build
