@@ -1,11 +1,13 @@
-import type { INestApplication } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import helmet from 'helmet';
 import { Logger } from 'nestjs-pino';
 import { requestId } from './common/request-id.middleware.js';
 import type { Env } from './config/env.js';
 
-export function configureApp(app: INestApplication) {
+const MAX_BODY_SIZE = '100kb';
+
+export function configureApp(app: NestExpressApplication) {
   const config = app.get<ConfigService<Env, true>>(ConfigService);
 
   app.useLogger(app.get(Logger));
@@ -17,5 +19,6 @@ export function configureApp(app: INestApplication) {
     exposedHeaders: ['Retry-After', 'X-Request-Id'],
     maxAge: 600,
   });
+  app.useBodyParser('json', { limit: MAX_BODY_SIZE });
   app.setGlobalPrefix('api', { exclude: ['health'] });
 }
