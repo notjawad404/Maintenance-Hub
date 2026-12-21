@@ -4,12 +4,14 @@ import {
   HealthCheckService,
   HealthIndicatorService,
 } from '@nestjs/terminus';
+import { SkipThrottle } from '@nestjs/throttler';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { RedisService } from '../redis/redis.service.js';
 
 const TIMEOUT = '3s';
 const CACHE_TTL = '2s';
 
+@SkipThrottle({ burst: true, sustained: true })
 @Controller('health')
 export class HealthController {
   constructor(

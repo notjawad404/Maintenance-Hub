@@ -1,7 +1,7 @@
-import { Body, Controller, Get, INestApplication, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post } from '@nestjs/common';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
-import { App } from 'supertest/types.js';
 import { AppModule } from '../src/app.module.js';
 import { configureApp } from '../src/app.setup.js';
 import { RedisService } from '../src/redis/redis.service.js';
@@ -22,7 +22,7 @@ class TestController {
 }
 
 describe('App (e2e)', () => {
-  let app: INestApplication<App>;
+  let app: NestExpressApplication;
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
@@ -30,7 +30,7 @@ describe('App (e2e)', () => {
       controllers: [TestController],
     }).compile();
 
-    app = moduleRef.createNestApplication();
+    app = moduleRef.createNestApplication<NestExpressApplication>();
     configureApp(app);
     await app.init();
   });
@@ -92,6 +92,15 @@ describe('App (e2e)', () => {
       .send('{"broken":')
       .expect(400);
     expect(res.body.error.code).toBe('BAD_REQUEST');
+    expect(res.body.error.requestId).toMatch(UUID);
+  });
+
+  it('rejects request bodies over 100 KB', async () => {
+    const res = await http()
+      .post('/api/test/echo')
+      .send({ text: 'a'.repeat(101 * 1024) })
+      .expect(413);
+    expect(res.body.error.code).toBe('PAYLOAD_TOO_LARGE');
     expect(res.body.error.requestId).toMatch(UUID);
   });
 
