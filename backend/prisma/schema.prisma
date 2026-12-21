@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id             String    @id @db.Uuid
+  email          String    @unique @db.Citext
+  name           String
+  phone          String?
+  avatarPublicId String?   @map("avatar_public_id")
+  locale         String    @default("en")
+  timezone       String    @default("UTC")
+  isSuperAdmin   Boolean   @default(false) @map("is_super_admin")
+  lastSeenAt     DateTime? @map("last_seen_at") @db.Timestamptz(3)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  deletedAt      DateTime? @map("deleted_at") @db.Timestamptz(3)
+
+  @@map("users")
+}

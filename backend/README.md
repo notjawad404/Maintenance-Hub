@@ -18,7 +18,11 @@ pnpm services:up
 pnpm start:dev
 ```
 
-`services:up` starts Redis. Stop it with `pnpm services:down`. Data is kept between runs.
+`services:up` starts Redis and a throwaway Postgres for tests. Stop them with `pnpm services:down`. Redis data is kept between runs; test data isn't.
+
+## Database
+
+Change `prisma/schema.prisma`, then run `pnpm db:migrate --name <change>` to create and apply a migration.
 
 ## Checks
 
