@@ -8,7 +8,12 @@ export default defineConfig({
     root: './',
     include: ['**/*.e2e-spec.ts'],
     globalSetup: ['./test/global-setup.ts'],
-    env: { DATABASE_URL: TEST_DATABASE_URL },
+    env: {
+      LOG_LEVEL: 'silent',
+      CORS_ORIGINS: 'http://localhost:5173',
+      DATABASE_URL: TEST_DATABASE_URL,
+      REDIS_URL: 'redis://127.0.0.1:6379/1',
+    },
     fileParallelism: false,
   },
 });
