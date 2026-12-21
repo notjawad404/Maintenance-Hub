@@ -22,9 +22,11 @@ pnpm start:dev
 
 ## Database
 
-Change `prisma/schema.prisma`, then run `pnpm db:migrate --name <change>` to create and apply a migration.
+Change `prisma/schema.prisma`, then run `pnpm db:migrate --name <change>` to create and apply a migration, and `pnpm db:generate` to update the client.
 
 ## Checks
+
+The e2e tests need `pnpm services:up` first.
 
 ```sh
 pnpm lint
