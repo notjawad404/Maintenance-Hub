@@ -22,6 +22,16 @@ pnpm start:dev
 
 Check that everything is connected at http://localhost:3000/health. All other routes start with `/api`.
 
+## Background worker
+
+Slow work runs in a separate process that takes jobs from Redis queues. Start it in a second terminal while `pnpm start:dev` is running, because it uses the same build:
+
+```sh
+pnpm start:worker:dev
+```
+
+It logs `Heartbeat` once a minute. In production, run `pnpm start:worker:prod` next to `pnpm start:prod`.
+
 ## Database
 
 Change `prisma/schema.prisma`, then run `pnpm db:migrate --name <change>` to create and apply a migration, and `pnpm db:generate` to update the client.
